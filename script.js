@@ -1,7 +1,8 @@
 // ============================================================
 // CONFIGURAÇÃO
 // ============================================================
-const API_BASE = window.location.origin + '/api/v1'; // ou '/api/v2' se preferir
+// A URL da API (backbone) agora está no mesmo domínio do site
+const API_BASE = 'https://ozeonlunar.squareweb.app/api/v2';
 
 // ============================================================
 // ELEMENTOS DOM
@@ -31,7 +32,7 @@ function showPage(pageId) {
 }
 
 // ============================================================
-// AUTENTICAÇÃO (localStorage para demonstração)
+// AUTENTICAÇÃO (localStorage)
 // ============================================================
 function getUsers() {
     try {
@@ -112,13 +113,11 @@ signupForm.addEventListener('submit', (e) => {
 
     const users = getUsers();
 
-    // Verifica se o nome de usuário já existe
     if (users.some(u => u.username === username)) {
         alert('❌ Este nome de usuário já está em uso.');
         return;
     }
 
-    // Verifica se a senha já existe (não pode ter senhas duplicadas)
     if (users.some(u => u.password === password)) {
         alert('❌ Esta senha já está em uso. Escolha outra.');
         return;
@@ -133,7 +132,7 @@ signupForm.addEventListener('submit', (e) => {
 });
 
 // ============================================================
-// NAVEGAÇÃO ENTRE LOGIN / SIGNUP
+// NAVEGAÇÃO
 // ============================================================
 showSignupLink.addEventListener('click', (e) => {
     e.preventDefault();
@@ -167,13 +166,12 @@ function enterDashboard() {
 }
 
 // ============================================================
-// CARREGAR TORNEIOS ATIVOS (via API da backbone)
+// CARREGAR TORNEIOS ATIVOS
 // ============================================================
 async function loadTournaments() {
     tournamentsList.innerHTML = '<p class="loading-text">⏳ Carregando torneios...</p>';
 
     try {
-        // Tenta buscar da API da backbone
         const response = await fetch(`${API_BASE}/tournamentGetList`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -182,7 +180,7 @@ async function loadTournaments() {
                 untilDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(),
                 maxResults: 50,
                 page: 1,
-                accessToken: 'web_demo_token' // Em produção, use token real
+                accessToken: 'web_demo_token'
             })
         });
 
@@ -200,7 +198,6 @@ async function loadTournaments() {
             return;
         }
 
-        // Mapeia os torneios para cards
         tournamentsList.innerHTML = data.tournaments.map(t => {
             const statusMap = {
                 1: { label: 'Aberto', cls: 'open' },
@@ -239,7 +236,7 @@ async function loadTournaments() {
 }
 
 // ============================================================
-// CRIAÇÃO DE TORNEIO (via API da backbone)
+// CRIAÇÃO DE TORNEIO (agora no mesmo domínio)
 // ============================================================
 createForm.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -306,33 +303,28 @@ createForm.addEventListener('submit', async (e) => {
             }
         };
 
-        // Chama a API de criação da backbone
-        const response = await fetch(`${API_BASE}/tournamentSignup`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                tournamentId: parseInt(payload.TournamentId),
-                accessToken: 'web_demo_token'
-            })
-        });
-
-        if (!response.ok) throw new Error('Erro ao criar torneio na backbone');
-
-        // Também cria via CreateTournament (se sua backbone tiver esse endpoint)
-        const createResponse = await fetch('/create-tournament', {
+        // ============================================================
+        // USA A ROTA /create-tournament NO MESMO DOMÍNIO
+        // ============================================================
+        const response = await fetch(`https://ozeonlunar.squareweb.app/create-tournament`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
         });
 
-        if (!createResponse.ok) {
-            const errText = await createResponse.text();
+        if (!response.ok) {
+            const errText = await response.text();
             throw new Error(`Erro no servidor: ${errText}`);
+        }
+
+        const result = await response.json();
+        if (!result.success) {
+            throw new Error(result.error || 'Erro desconhecido');
         }
 
         showMessage('✅ Torneio criado com sucesso!', 'success');
         createForm.reset();
-        loadTournaments(); // Recarrega a lista
+        loadTournaments();
 
     } catch (err) {
         console.error('Erro ao criar torneio:', err);
@@ -359,7 +351,7 @@ if (isLoggedIn()) {
 }
 
 // ============================================================
-// RECARREGAR TORNEIOS A CADA 30 SEGUNDOS (opcional)
+// RECARREGAR A CADA 30 SEGUNDOS
 // ============================================================
 setInterval(() => {
     if (isLoggedIn() && document.getElementById('dashboardPage').classList.contains('active')) {
