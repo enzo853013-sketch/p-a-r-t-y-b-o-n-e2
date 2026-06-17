@@ -1,0 +1,427 @@
+/* ===== RESET & BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #0b0e14;
+    color: #e8edf5;
+}
+
+/* ===== PÁGINAS ===== */
+.page {
+    display: none;
+    min-height: 100vh;
+    animation: fadeIn 0.4s ease;
+}
+
+.page.active {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== LOGIN / SIGNUP ===== */
+#loginPage,
+#signupPage {
+    align-items: center;
+    justify-content: center;
+    background: url('https://i.postimg.cc/9MyfYWnq/imagem-2026-06-16-164715622.png') center/cover no-repeat;
+    position: relative;
+}
+
+#loginPage::before,
+#signupPage::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(11, 14, 20, 0.75);
+    backdrop-filter: blur(4px);
+}
+
+.login-container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 440px;
+    padding: 20px;
+}
+
+.login-box {
+    background: rgba(22, 28, 40, 0.92);
+    backdrop-filter: blur(12px);
+    border-radius: 24px;
+    padding: 40px 36px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+}
+
+.login-box h1 {
+    font-size: 32px;
+    font-weight: 700;
+    text-align: center;
+    background: linear-gradient(135deg, #f7d875, #f5a623);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 4px;
+}
+
+.login-box .subtitle {
+    text-align: center;
+    color: #8892a8;
+    font-size: 14px;
+    margin-bottom: 28px;
+    letter-spacing: 1px;
+}
+
+.input-group {
+    margin-bottom: 16px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: #b0bcca;
+    margin-bottom: 5px;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid #2a3442;
+    background: #141b26;
+    color: #e8edf5;
+    font-size: 15px;
+    transition: border 0.2s, box-shadow 0.2s;
+    outline: none;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+    border-color: #f5a623;
+    box-shadow: 0 0 0 3px rgba(245, 166, 35, 0.15);
+}
+
+.input-group input::placeholder {
+    color: #5a667a;
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #f7d875, #f5a623);
+    color: #0b0e14;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.2s;
+    margin-top: 8px;
+}
+
+.btn-primary:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 28px rgba(245, 166, 35, 0.25);
+}
+
+.btn-primary:active {
+    transform: scale(0.97);
+}
+
+.switch-action {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: #8892a8;
+}
+
+.switch-action a {
+    color: #f5a623;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.switch-action a:hover {
+    text-decoration: underline;
+}
+
+/* ===== DASHBOARD ===== */
+#dashboardPage {
+    flex-direction: column;
+    background: #0b0e14;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 32px;
+    background: #131b26;
+    border-bottom: 1px solid #1f2a38;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.header-left h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #f7d875;
+}
+
+.header-left .brand {
+    font-size: 13px;
+    color: #8892a8;
+    background: #1f2a38;
+    padding: 4px 14px;
+    border-radius: 20px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.user-badge {
+    font-size: 14px;
+    color: #b0bcca;
+    background: #1f2a38;
+    padding: 6px 16px;
+    border-radius: 20px;
+}
+
+.btn-logout {
+    padding: 8px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #2a3442;
+    color: #e8edf5;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-logout:hover {
+    background: #3f4d62;
+}
+
+.dashboard-main {
+    flex: 1;
+    padding: 28px 32px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* ===== CARDS ===== */
+.card {
+    background: #131b26;
+    border-radius: 20px;
+    padding: 28px 32px;
+    border: 1px solid #1f2a38;
+    margin-bottom: 32px;
+}
+
+.card h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #f0f4fa;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ===== FORMULÁRIO DE CRIAÇÃO ===== */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.form-row .full-width {
+    grid-column: 1 / -1;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: #f5a623;
+    cursor: pointer;
+}
+
+.checkbox-group label {
+    margin-bottom: 0;
+    cursor: pointer;
+}
+
+.btn-create {
+    margin-top: 20px;
+    width: auto;
+    padding: 14px 40px;
+}
+
+.message {
+    margin-top: 14px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    display: none;
+}
+
+.message.success {
+    display: block;
+    background: #1a3a2a;
+    color: #7ddfa0;
+    border: 1px solid #2a5a3a;
+}
+
+.message.error {
+    display: block;
+    background: #3a1a1a;
+    color: #f07a7a;
+    border: 1px solid #5a2a2a;
+}
+
+/* ===== LISTA DE TORNEIOS ===== */
+.tournaments-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 18px;
+}
+
+.tournament-card {
+    background: #1a2332;
+    border-radius: 16px;
+    padding: 18px 20px;
+    border: 1px solid #263040;
+    transition: border-color 0.2s, transform 0.15s;
+    cursor: default;
+}
+
+.tournament-card:hover {
+    border-color: #f5a623;
+    transform: translateY(-2px);
+}
+
+.tournament-card .t-image {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 10px;
+    background: #0b0e14;
+    margin-bottom: 12px;
+}
+
+.tournament-card .t-name {
+    font-size: 17px;
+    font-weight: 600;
+    color: #f0f4fa;
+    margin-bottom: 4px;
+}
+
+.tournament-card .t-meta {
+    font-size: 13px;
+    color: #8892a8;
+    line-height: 1.6;
+}
+
+.tournament-card .t-status {
+    display: inline-block;
+    padding: 2px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 6px;
+}
+
+.t-status.open {
+    background: #1a3a2a;
+    color: #7ddfa0;
+}
+
+.t-status.running {
+    background: #3a2a1a;
+    color: #f5c27a;
+}
+
+.t-status.finished {
+    background: #2a2a3a;
+    color: #8892a8;
+}
+
+.loading-text {
+    color: #5a667a;
+    font-size: 15px;
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 30px 0;
+}
+
+/* ===== RESPONSIVO ===== */
+@media (max-width: 640px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-header {
+        padding: 12px 16px;
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    .header-left,
+    .header-right {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .dashboard-main {
+        padding: 16px;
+    }
+
+    .card {
+        padding: 20px 16px;
+    }
+
+    .login-box {
+        padding: 28px 20px;
+    }
+
+    .tournaments-grid {
+        grid-template-columns: 1fr;
+    }
+}

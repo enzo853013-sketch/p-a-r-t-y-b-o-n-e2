@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stumble Party - Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <!-- ===== TELA DE LOGIN ===== -->
+    <div id="loginPage" class="page active">
+        <div class="login-container">
+            <div class="login-box">
+                <h1>✨ Stumble Party</h1>
+                <p class="subtitle">Tournament Manager</p>
+
+                <form id="loginForm">
+                    <div class="input-group">
+                        <label>👤 Username</label>
+                        <input type="text" id="loginUsername" placeholder="Seu nome de usuário" required />
+                    </div>
+                    <div class="input-group">
+                        <label>🔒 Password</label>
+                        <input type="password" id="loginPassword" placeholder="Sua senha" required />
+                    </div>
+                    <button type="submit" class="btn-primary">🚀 Entrar</button>
+                </form>
+
+                <p class="switch-action">
+                    Não tem uma conta? <a href="#" id="showSignup">Criar conta</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== TELA DE CRIAÇÃO DE CONTA ===== -->
+    <div id="signupPage" class="page">
+        <div class="login-container">
+            <div class="login-box">
+                <h1>📝 Criar Conta</h1>
+                <p class="subtitle">Cadastre-se para gerenciar torneios</p>
+
+                <form id="signupForm">
+                    <div class="input-group">
+                        <label>👤 Username</label>
+                        <input type="text" id="signupUsername" placeholder="Escolha um nome" required />
+                    </div>
+                    <div class="input-group">
+                        <label>🔒 Password</label>
+                        <input type="password" id="signupPassword" placeholder="Crie uma senha" required />
+                    </div>
+                    <div class="input-group">
+                        <label>🔒 Confirmar Password</label>
+                        <input type="password" id="signupConfirm" placeholder="Confirme sua senha" required />
+                    </div>
+                    <button type="submit" class="btn-primary">✅ Criar Conta</button>
+                </form>
+
+                <p class="switch-action">
+                    Já tem uma conta? <a href="#" id="showLogin">Fazer login</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== DASHBOARD ===== -->
+    <div id="dashboardPage" class="page">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <h1>🏆 Dashboard</h1>
+                <span class="brand">Stumble Party</span>
+            </div>
+            <div class="header-right">
+                <span id="userDisplay" class="user-badge">👤 Carregando...</span>
+                <button id="logoutBtn" class="btn-logout">Sair</button>
+            </div>
+        </header>
+
+        <main class="dashboard-main">
+            <!-- ===== SEÇÃO DE CRIAÇÃO ===== -->
+            <section class="card create-card">
+                <h2>➕ Criar Novo Torneio</h2>
+                <form id="createTournamentForm">
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label>🏷️ Nome do Torneio</label>
+                            <input type="text" id="tournamentName" placeholder="Ex: Stumble Cup #1" required />
+                        </div>
+                        <div class="input-group">
+                            <label>👥 Max Players</label>
+                            <input type="number" id="maxPlayers" value="64" min="2" max="256" required />
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label>⏱️ Início (minutos)</label>
+                            <input type="number" id="startMinutes" value="10" min="1" required />
+                        </div>
+                        <div class="input-group">
+                            <label>🌍 Região</label>
+                            <select id="region">
+                                <option value="eu">Europa</option>
+                                <option value="us">América do Norte</option>
+                                <option value="sa">América do Sul</option>
+                                <option value="asia">Ásia</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label>📊 Tipo</label>
+                            <select id="tournamentType">
+                                <option value="bracket">Bracket (Eliminação)</option>
+                                <option value="roundrobin">Round Robin</option>
+                                <option value="arena">Arena</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>🔁 Rounds</label>
+                            <input type="number" id="rounds" value="4" min="1" max="10" required />
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label>👥 Party Size</label>
+                            <input type="number" id="partySize" value="1" min="1" max="4" />
+                        </div>
+                        <div class="input-group">
+                            <label>💰 Entry Fee</label>
+                            <input type="number" id="entryFee" value="0" min="0" />
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group full-width">
+                            <label>🗺️ Maps (separados por vírgula)</label>
+                            <input type="text" id="mapsInput" placeholder="Block Dash, Block Dash Legendary, Laser Tracer" />
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label>🖼️ Imagem (URL)</label>
+                            <input type="text" id="tournamentImage" placeholder="https://exemplo.com/imagem.png" />
+                        </div>
+                        <div class="input-group">
+                            <label>🎨 Cor (hex)</label>
+                            <input type="color" id="tournamentColor" value="#daef20" />
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group checkbox-group">
+                            <input type="checkbox" id="inviteOnly" />
+                            <label for="inviteOnly">🔒 Convite apenas</label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary btn-create">🚀 Criar Torneio</button>
+                </form>
+                <div id="createMessage" class="message"></div>
+            </section>
+
+            <!-- ===== SEÇÃO DE TORNEIOS ATIVOS ===== -->
+            <section class="card tournaments-card">
+                <h2>📋 Torneios Ativos</h2>
+                <div id="tournamentsList" class="tournaments-grid">
+                    <p class="loading-text">Carregando torneios...</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
